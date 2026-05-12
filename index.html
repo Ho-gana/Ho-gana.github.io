@@ -1,0 +1,169 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>계산기</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <!-- PDF -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <!-- THREE JS -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+</head>
+
+<body>
+
+  <h1>장호씨의 혼자쓰는 계산기</h1>
+
+  <div class="controls">
+
+    <h2>차량 선택</h2>
+
+    <select
+      id="truckType"
+      onchange="changeTruck()"
+    >
+
+      <option value="1ton">1톤</option>
+
+      <option value="1.4ton">1.4톤</option>
+
+      <option value="2.5ton">2.5톤</option>
+
+      <option value="3.5ton">3.5톤</option>
+
+      <option value="5ton">5톤</option>
+
+      <option value="5tonaxle">
+        5톤축/플러스
+      </option>
+
+      <option value="11to15ton">
+        11~15톤
+      </option>
+
+      <option value="18ton">
+        18톤
+      </option>
+
+      <option value="25ton">
+        25톤
+      </option>
+
+    </select>
+
+    <div id="truckInfo"></div>
+
+    <hr>
+
+    <h2>화물 추가</h2>
+
+    <input
+      type="text"
+      id="cargoName"
+      placeholder="화물명"
+    >
+
+    <input
+      type="number"
+      id="cargoLength"
+      placeholder="길이(mm)"
+    >
+
+    <input
+      type="number"
+      id="cargoWidth"
+      placeholder="넓이(mm)"
+    >
+
+    <input
+      type="number"
+      id="cargoHeight"
+      placeholder="높이(mm)"
+    >
+
+    <input
+      type="number"
+      id="cargoWeight"
+      placeholder="중량(kg)"
+    >
+
+    <label class="rotate-label">
+
+      <input
+        type="checkbox"
+        id="canRotate"
+        checked
+      >
+
+      회전 가능
+
+    </label>
+
+    <br>
+
+    <button onclick="addCargo()">
+      화물 추가
+    </button>
+
+    <button onclick="runAI()">
+      AI 최적 상차
+    </button>
+
+    <button onclick="saveData()">
+      저장
+    </button>
+
+    <button onclick="loadData()">
+      불러오기
+    </button>
+
+    <button onclick="downloadPDF()">
+      PDF 출력
+    </button>
+
+    <button onclick="open3D()">
+      3D 보기
+    </button>
+
+  </div>
+
+  <div class="summary">
+
+    <h2>계산 결과</h2>
+
+    <div id="resultInfo"></div>
+
+  </div>
+
+  <div>
+
+    <h2>화물 목록</h2>
+
+    <div id="cargoList"></div>
+
+  </div>
+
+  <div class="canvas-wrap">
+
+    <canvas id="truckCanvas"></canvas>
+
+  </div>
+
+  <div id="threeContainer"></div>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
